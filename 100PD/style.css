@@ -1,0 +1,2862 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    radial-gradient(circle at top,#ff5ebc,#b5179e,#560bad,#240046);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+}
+
+/* =========================
+        FONDO
+========================= */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:100%;
+
+    height:100%;
+
+    background:
+
+    radial-gradient(white 2px,transparent 3px);
+
+    background-size:90px 90px;
+
+    opacity:.12;
+
+    animation:moverFondo 20s linear infinite;
+
+}
+
+@keyframes moverFondo{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+100%{
+
+transform:translateY(-120px);
+
+}
+
+}
+
+/* =========================
+       LUCES
+========================= */
+
+.luces{
+
+    position:fixed;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+}
+
+.luces::before{
+
+content:"";
+
+position:absolute;
+
+top:15px;
+
+left:0;
+
+right:0;
+
+height:20px;
+
+background:
+
+repeating-radial-gradient(
+
+circle,
+
+#ffd700 0 8px,
+
+transparent 8px 30px
+
+);
+
+animation:parpadear 1s infinite alternate;
+
+}
+
+@keyframes parpadear{
+
+from{
+
+filter:brightness(1);
+
+}
+
+to{
+
+filter:brightness(2.5);
+
+}
+
+}
+
+/* =========================
+    CONTENEDOR
+========================= */
+
+.contenedor{
+
+    width:96%;
+
+    max-width:1700px;
+
+    margin:20px auto;
+
+    padding:35px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.10);
+
+    backdrop-filter:blur(12px);
+
+    border:4px solid rgba(255,255,255,.25);
+
+    box-shadow:0 0 50px rgba(255,0,170,.4);
+
+}
+
+/* =========================
+      TITULO
+========================= */
+
+.titulo{
+
+text-align:center;
+
+margin-bottom:30px;
+
+}
+
+.titulo h1{
+
+font-size:65px;
+
+font-weight:900;
+
+color:white;
+
+text-shadow:
+
+0 5px 0 #ff0080,
+
+0 0 20px gold,
+
+0 0 40px gold;
+
+letter-spacing:3px;
+
+}
+
+.titulo{
+
+font-size:55px;
+
+}
+
+/* =========================
+      PREGUNTA
+========================= */
+
+.pregunta{
+
+background:
+
+linear-gradient(90deg,#ffb703,#ffd166);
+
+padding:18px;
+
+font-size:30px;
+
+font-weight:bold;
+
+border-radius:18px;
+
+text-align:center;
+
+color:#7a004d;
+
+margin-bottom:25px;
+
+box-shadow:
+
+0 8px 20px rgba(0,0,0,.25);
+
+}
+
+/* =========================
+      TABLERO
+========================= */
+
+#tablero{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+/* =========================
+      RESPUESTAS
+========================= */
+
+.respuesta{
+
+display:grid;
+
+grid-template-columns:
+
+80px
+1fr
+120px;
+
+align-items:center;
+
+background:
+
+linear-gradient(90deg,#ff4da6,#ff66b3);
+
+border-radius:20px;
+
+padding:18px;
+
+transition:.35s;
+
+box-shadow:
+
+0 8px 18px rgba(0,0,0,.25);
+
+}
+
+.respuesta:hover{
+
+transform:scale(1.02);
+
+}
+
+/* =========================
+      NUMERO
+========================= */
+
+.numero{
+
+width:60px;
+
+height:60px;
+
+background:#ffd60a;
+
+border-radius:50%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:34px;
+
+font-weight:bold;
+
+color:#c1121f;
+
+box-shadow:
+
+0 5px 15px rgba(0,0,0,.3);
+
+}
+
+/* =========================
+      TEXTO
+========================= */
+
+.texto{
+
+font-size:28px;
+
+color:white;
+
+font-weight:bold;
+
+padding-left:15px;
+
+}
+
+/* =========================
+      PUNTOS
+========================= */
+
+.pts{
+
+background:white;
+
+padding:12px;
+
+border-radius:15px;
+
+text-align:center;
+
+font-size:28px;
+
+font-weight:bold;
+
+color:#ff006e;
+
+}
+
+/* =========================
+      INPUT
+========================= */
+
+.panel{
+
+margin-top:35px;
+
+display:flex;
+
+gap:15px;
+
+}
+
+.panel input{
+
+flex:1;
+
+padding:18px;
+
+border:none;
+
+border-radius:18px;
+
+font-size:22px;
+
+outline:none;
+
+}
+
+.panel button{
+
+padding:18px 35px;
+
+border:none;
+
+border-radius:18px;
+
+background:
+
+linear-gradient(90deg,#ff006e,#ff4d6d);
+
+color:white;
+
+font-size:22px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.panel button:hover{
+
+transform:scale(1.05);
+
+}
+
+/* =========================
+      ERRORES
+========================= */
+
+.errores{
+
+margin:30px;
+
+text-align:center;
+
+font-size:65px;
+
+letter-spacing:20px;
+
+}
+
+/* =========================
+      MARCADOR
+========================= */
+
+.marcadores{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:30px;
+
+gap:20px;
+
+}
+
+.equipo{
+
+flex:1;
+
+padding:20px;
+
+border-radius:18px;
+
+text-align:center;
+
+font-size:28px;
+
+font-weight:bold;
+
+color:white;
+
+}
+
+.azul{
+
+background:#1565c0;
+
+}
+
+.rojo{
+
+background:#d90429;
+
+}
+
+.equipo h2{
+
+font-size:55px;
+
+margin-top:10px;
+
+}
+/* ======================================
+        MARCO DE LUCES
+======================================*/
+
+.contenedor{
+
+    position:relative;
+
+}
+
+.contenedor::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-15px;
+    left:-15px;
+    right:-15px;
+    bottom:-15px;
+
+    border-radius:35px;
+
+    background:
+    repeating-linear-gradient(
+        90deg,
+        #ffd700 0px,
+        #ffd700 12px,
+        transparent 12px,
+        transparent 28px
+    );
+
+    z-index:-2;
+
+    animation:luces 1s linear infinite;
+
+}
+
+.contenedor::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-8px;
+
+    border-radius:30px;
+
+    background:#4b0f63;
+
+    z-index:-1;
+
+}
+
+@keyframes luces{
+
+0%{
+
+filter:brightness(.8);
+
+}
+
+50%{
+
+filter:brightness(2);
+
+}
+
+100%{
+
+filter:brightness(.8);
+
+}
+
+}
+.respuesta{
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.respuesta::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+
+    height:250%;
+
+    background:rgba(255,255,255,.25);
+
+    transform:rotate(25deg);
+
+    left:-180px;
+
+}
+
+.respuesta:hover::before{
+
+    animation:brillo .9s;
+
+}
+
+@keyframes brillo{
+
+from{
+
+left:-180px;
+
+}
+
+to{
+
+left:120%;
+
+}
+
+}
+.correcta{
+
+background:
+
+linear-gradient(90deg,#22c55e,#4ade80);
+
+animation:correcta .6s;
+
+}
+
+@keyframes correcta{
+
+0%{
+
+transform:scale(.5);
+
+opacity:0;
+
+}
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+100%{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+/* ==========================================
+   ❌ X GIGANTE DE ERROR
+   ========================================== */
+
+/* ==========================================
+   ❌ X EXTRA GRANDES
+   ========================================== */
+
+#contenedorX {
+
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 60px;
+
+    z-index: 99999;
+
+    pointer-events: none;
+
+}
+
+
+/* X */
+
+.x-grande {
+
+    font-family: Arial, sans-serif;
+
+    font-size: 420px;
+
+    line-height: 1;
+
+    font-weight: 900;
+
+    color: #ff1744;
+
+    text-shadow:
+
+        0 0 15px #ff1744,
+
+        0 0 35px #ff1744,
+
+        0 0 70px #ff1744,
+
+        0 0 120px #ff1744,
+
+        0 0 180px rgba(255, 23, 68, .9);
+
+    animation:
+        aparecerX .35s ease-out;
+
+}
+
+
+/* Animación */
+
+@keyframes aparecerX {
+
+    0% {
+
+        transform: scale(0);
+
+        opacity: 0;
+
+    }
+
+    60% {
+
+        transform: scale(1.2);
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+        opacity: 1;
+
+    }
+
+}
+/* ==========================================
+   🎤 PANEL DE VOZ
+   ========================================== */
+
+#botonMicrofono {
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+    padding: 18px 40px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    cursor: pointer;
+
+    background: linear-gradient(
+        135deg,
+        #d4af37,
+        #f7d774
+    );
+
+    color: #3b2700;
+
+    box-shadow:
+        0 0 15px rgba(255, 215, 0, .5);
+
+    transition: .2s;
+
+}
+
+
+#botonMicrofono:hover {
+
+    transform: scale(1.05);
+
+}
+
+
+#botonMicrofono:active {
+
+    transform: scale(.95);
+
+}
+
+
+#escuchando {
+
+    margin-top: 15px;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+}
+
+
+#respuestaEscuchada {
+
+    margin-top: 10px;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+}
+#escuchando {
+
+    display: block;
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+    text-align: center;
+
+}
+
+
+.escuchandoActivo {
+
+    color: red;
+
+    animation:
+        parpadearMicrofono 0.8s infinite;
+
+}
+
+
+@keyframes parpadearMicrofono {
+
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .4;
+    }
+
+    100% {
+        opacity: 1;
+    }
+
+}
+/* ==========================================
+   🎤 BOTÓN DE HABLAR
+   ========================================== */
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+
+#botonMicrofono {
+    display: block;
+
+    margin: 15px auto;
+
+    padding: 20px 60px;
+
+    font-size: 28px;
+    font-weight: 900;
+
+    border: 3px solid #ffd700;
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    background: linear-gradient(
+        135deg,
+        #ffd700,
+        #ffb300
+    );
+
+    color: #4b2500;
+
+    box-shadow:
+        0 0 15px rgba(255, 215, 0, .6),
+        0 0 35px rgba(255, 180, 0, .3);
+
+    transition: .2s;
+}
+
+
+#botonMicrofono:hover {
+    transform: scale(1.08);
+}
+
+
+#botonMicrofono:active {
+    transform: scale(.95);
+}
+
+
+/* ==========================================
+   🎤 TEXTO DE ESCUCHANDO
+   ========================================== */
+
+#escuchando {
+    text-align: center;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    min-height: 30px;
+}
+
+
+#respuestaEscuchada {
+    text-align: center;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    min-height: 25px;
+}
+/* ==========================================
+   💰 PANTALLA DE RONDA DE ROBO
+   ========================================== */
+
+#pantallaRobo {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(90, 0, 100, .96),
+            rgba(20, 0, 30, .98)
+        );
+
+    animation:
+        aparecerRobo .35s ease-out;
+
+}
+
+
+.roboContenido {
+
+    text-align: center;
+
+    transform: scale(1);
+
+    animation:
+        pulsoRobo 1s infinite alternate;
+
+}
+
+
+.roboIcono {
+
+    font-size: 100px;
+
+    margin-bottom: 10px;
+
+    filter:
+        drop-shadow(
+            0 0 20px gold
+        );
+
+}
+
+
+.roboTitulo {
+
+    font-size: 90px;
+
+    font-weight: 1000;
+
+    letter-spacing: 5px;
+
+    color: white;
+
+    text-shadow:
+        0 0 10px white,
+        0 0 25px gold,
+        0 0 50px gold,
+        0 0 80px #ff7300;
+
+}
+
+
+.roboSubtitulo {
+
+    margin-top: 20px;
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    color: #ffd700;
+
+    letter-spacing: 3px;
+
+}
+
+
+/* ==========================================
+   ✨ ANIMACIONES
+   ========================================== */
+
+@keyframes aparecerRobo {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(1.15);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+
+@keyframes pulsoRobo {
+
+    from {
+
+        transform: scale(1);
+
+    }
+
+    to {
+
+        transform: scale(1.05);
+
+    }
+
+}
+
+
+.roboSalir {
+
+    animation:
+        desaparecerRobo .5s forwards;
+
+}
+
+
+@keyframes desaparecerRobo {
+
+    from {
+
+        opacity: 1;
+
+    }
+
+    to {
+
+        opacity: 0;
+
+    }
+
+}
+/* ==========================================
+   🏆 BOTONES PARA ELEGIR INICIO
+   ========================================== */
+
+.botones-inicio {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 40px;
+
+    margin: 25px 0;
+
+}
+
+
+.botones-inicio button {
+
+    min-width: 230px;
+
+    padding: 18px 30px;
+
+    border: 3px solid white;
+
+    border-radius: 15px;
+
+    font-size: 22px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition: .25s;
+
+}
+
+
+#botonAzul {
+
+    background:
+        linear-gradient(
+            135deg,
+            #1475ff,
+            #0042a8
+        );
+
+    color: white;
+
+}
+
+
+#botonRosa {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f91,
+            #b50052
+        );
+
+    color: white;
+
+}
+
+
+.botones-inicio button:hover {
+
+    transform: scale(1.08);
+
+}
+
+
+.botones-inicio button:disabled {
+
+    opacity: .25;
+
+    cursor: not-allowed;
+
+    transform: scale(.95);
+
+}
+
+
+.botones-inicio button.equipoElegido {
+
+    transform: scale(1.12);
+
+    box-shadow:
+        0 0 20px white,
+        0 0 45px gold;
+
+}
+
+
+/* ==========================================
+   🏆 TEXTO DEL EQUIPO QUE COMIENZA
+   ========================================== */
+
+#equipoIniciador {
+
+    text-align: center;
+
+    min-height: 45px;
+
+    margin: 15px 0;
+
+    font-size: 30px;
+
+    font-weight: 1000;
+
+    letter-spacing: 2px;
+
+}
+
+
+.inicioAzul {
+
+    color: #4da3ff;
+
+    text-shadow:
+        0 0 10px #1475ff,
+        0 0 25px #1475ff;
+
+}
+
+
+.inicioRojo {
+
+    color: #ff4040 !important;
+
+    text-shadow:
+        0 0 10px #ff4040,
+        0 0 25px #ff4040,
+        0 0 45px #ff4040;
+
+    font-weight: 1000;
+}
+
+
+.animacionInicio {
+
+    animation:
+        aparecerInicio .6s ease-out;
+
+}
+
+
+@keyframes aparecerInicio {
+
+    0% {
+
+        opacity: 0;
+
+        transform: scale(.5);
+
+    }
+
+    70% {
+
+        transform: scale(1.15);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+/* ==========================================
+   ❌ DESAPARECER X
+   ========================================== */
+
+#contenedorX.xDesaparecer {
+
+    animation:
+        desaparecerX .5s ease forwards;
+
+}
+
+
+@keyframes desaparecerX {
+
+    from {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+    to {
+
+        opacity: 0;
+
+        transform: scale(.7);
+
+    }
+
+}
+/* ==========================================
+   ZONA PRINCIPAL DEL JUEGO
+   ========================================== */
+
+.zonaJuego {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 35px;
+
+}
+
+
+/* ==========================================
+   MARCADORES LATERALES
+   ========================================== */
+
+.marcadorLateral {
+
+    width: 180px;
+
+    min-width: 180px;
+
+    text-align: center;
+
+    padding: 25px 15px;
+
+    border-radius: 20px;
+
+    background: rgba(0, 0, 0, .35);
+
+    backdrop-filter: blur(8px);
+
+}
+
+
+/* ==========================================
+   NOMBRE DEL EQUIPO
+   ========================================== */
+
+.equipoNombre {
+
+    font-size: 22px;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* ==========================================
+   PUNTOS
+   ========================================== */
+
+.marcadorLateral h2 {
+
+    margin: 10px 0 0;
+
+    font-size: 70px;
+
+    line-height: 1;
+
+    font-weight: 1000;
+
+}
+
+
+/* ==========================================
+   AZUL
+   ========================================== */
+
+.marcadorLateral.azul {
+
+    border: 3px solid #1475ff;
+
+    box-shadow:
+        0 0 15px rgba(20, 117, 255, .5),
+        inset 0 0 20px rgba(20, 117, 255, .15);
+
+}
+
+
+.marcadorLateral.azul
+.equipoNombre {
+
+    color: #4da3ff;
+
+    text-shadow:
+        0 0 10px #1475ff,
+        0 0 20px #1475ff;
+
+}
+
+
+.marcadorLateral.azul h2 {
+
+    color: white;
+
+    text-shadow:
+        0 0 10px #1475ff,
+        0 0 25px #1475ff,
+        0 0 40px #1475ff;
+
+}
+
+
+/* ==========================================
+   ROJO
+   ========================================== */
+
+.marcadorLateral.rojo {
+
+    border: 3px solid #ff4040;
+
+    box-shadow:
+        0 0 15px rgba(255, 64, 64, .5),
+        inset 0 0 20px rgba(255, 64, 64, .15);
+
+}
+
+
+.marcadorLateral.rojo
+.equipoNombre {
+
+    color: #ff5555;
+
+    text-shadow:
+        0 0 10px #ff4040,
+        0 0 20px #ff4040;
+
+}
+
+
+.marcadorLateral.rojo h2 {
+
+    color: white;
+
+    text-shadow:
+        0 0 10px #ff4040,
+        0 0 25px #ff4040,
+        0 0 40px #ff4040;
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .zonaJuego {
+
+        gap: 15px;
+
+    }
+
+
+    .marcadorLateral {
+
+        width: 130px;
+
+        min-width: 130px;
+
+    }
+
+
+    .marcadorLateral h2 {
+
+        font-size: 50px;
+
+    }
+
+
+    .equipoNombre {
+
+        font-size: 16px;
+
+    }
+
+
+    .tableroContenedor {
+
+        max-width: 60vw;
+
+    }
+
+}
+/* ==========================================
+   🔥 ESCALA GENERAL DEL JUEGO
+   ========================================== */
+
+.zonaJuego {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 45px;
+
+    margin-top: 25px;
+
+}
+/* ==========================================
+   📋 TABLERO CENTRAL — MÁS ANCHO
+   ========================================== */
+
+.tableroContenedor {
+
+    width: 950px;
+
+    max-width: none;
+
+    flex-shrink: 0;
+
+}
+
+
+/* ==========================================
+   📋 RESPUESTAS MÁS GRANDES
+   ========================================== */
+
+#tablero {
+
+    width: 100%;
+
+}
+
+
+.respuesta {
+
+    min-height: 72px;
+
+    margin-bottom: 14px;
+
+    font-size: 25px;
+
+}
+
+
+/* Número */
+
+.respuesta .numero {
+
+    width: 65px;
+
+    font-size: 25px;
+
+}
+
+
+/* Texto */
+
+.respuesta .texto {
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+}
+
+
+/* Puntos de cada respuesta */
+
+.respuesta .pts {
+
+    min-width: 90px;
+
+    font-size: 28px;
+
+    font-weight: 1000;
+
+}
+
+
+/* ==========================================
+   💰 MARCADORES LATERALES MÁS GRANDES
+   ========================================== */
+
+.marcadorLateral {
+
+    width: 220px;
+
+    min-width: 220px;
+
+    min-height: 190px;
+
+    padding: 30px 20px;
+
+    border-radius: 25px;
+
+}
+
+
+.equipoNombre {
+
+    font-size: 25px;
+
+    font-weight: 1000;
+
+}
+
+
+/* NÚMERO DE PUNTOS */
+
+.marcadorLateral h2 {
+
+    margin-top: 20px;
+
+    font-size: 90px;
+
+    line-height: 1;
+
+}
+
+
+/* ==========================================
+   ❓ PREGUNTA MÁS GRANDE
+   ========================================== */
+
+.pregunta {
+
+    width: 90%;
+
+    max-width: 1100px;
+
+    margin: 25px auto 35px;
+
+    padding: 25px 35px;
+
+    font-size: 32px;
+
+    font-weight: 900;
+
+    text-align: center;
+
+}
+
+
+/* ==========================================
+   💥 ERRORES
+   ========================================== */
+
+.errores {
+
+    margin: 25px 0;
+
+    gap: 25px;
+
+    font-size: 55px;
+
+}
+
+
+/* ==========================================
+   🎤 PANEL
+   ========================================== */
+
+.panel {
+
+    margin-top: 30px;
+
+}
+
+
+.botones-inicio {
+
+    gap: 50px;
+
+    margin: 30px 0;
+
+}
+
+
+.botones-inicio button {
+
+    min-width: 270px;
+
+    padding: 22px 35px;
+
+    font-size: 25px;
+
+}
+
+
+/* ==========================================
+   🏆 MENSAJE DE QUIÉN COMIENZA
+   ========================================== */
+
+#equipoIniciador {
+
+    min-height: 55px;
+
+    margin: 20px 0;
+
+    font-size: 35px;
+
+}
+
+
+/* ==========================================
+   🎤 BOTÓN HABLAR
+   ========================================== */
+
+#botonMicrofono {
+
+    padding: 24px 75px;
+
+    font-size: 32px;
+
+    border-radius: 22px;
+
+}
+
+
+/* ==========================================
+   🎤 TEXTO DEL MICRÓFONO
+   ========================================== */
+
+#escuchando {
+
+    margin-top: 15px;
+
+    font-size: 22px;
+
+}
+
+
+#respuestaEscuchada {
+
+    margin-top: 10px;
+
+    font-size: 20px;
+
+}
+
+
+/* ==========================================
+   📱 PANTALLAS MEDIANAS
+   ========================================== */
+
+@media (max-width: 1100px) {
+
+    .zonaJuego {
+
+        gap: 20px;
+
+    }
+
+
+.tableroContenedor {
+    width: 850px;
+    max-width: none;
+}
+#tablero {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+    .marcadorLateral {
+
+        width: 170px;
+
+        min-width: 170px;
+
+    }
+
+
+    .marcadorLateral h2 {
+
+        font-size: 70px;
+
+    }
+
+
+    .equipoNombre {
+
+        font-size: 19px;
+
+    }
+
+}
+
+
+/* ==========================================
+   📱 CELULAR
+   ========================================== */
+
+@media (max-width: 750px) {
+
+    .zonaJuego {
+
+        flex-direction: column;
+
+    }
+
+
+    .tableroContenedor {
+
+        width: 95%;
+
+        max-width: 95%;
+
+    }
+
+
+    .marcadorLateral {
+
+        width: 80%;
+
+        min-width: 0;
+
+    }
+
+
+    .marcadorLateral h2 {
+
+        font-size: 65px;
+
+    }
+
+}
+
+
+/* =========================================================
+   AJUSTE FINAL DEL TABLERO
+   Tablero MUCHO MAS ANCHO y relativamente BAJO
+   ========================================================= */
+
+.zonaJuego{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:28px;
+    margin-top:25px;
+}
+
+.tableroContenedor{
+    width:1050px;
+    max-width:none;
+    flex:0 0 1050px;
+}
+
+#tablero{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.respuesta{
+    width:100%;
+    height:64px;
+    min-height:64px;
+    margin:0;
+    padding:7px 14px;
+    display:grid;
+    grid-template-columns:70px minmax(0,1fr) 95px;
+    align-items:center;
+    border-radius:14px;
+}
+
+.respuesta .numero{
+    width:50px;
+    height:50px;
+    font-size:25px;
+}
+
+.respuesta .texto{
+    min-width:0;
+    padding-left:12px;
+    padding-right:12px;
+    font-size:25px;
+    text-align:center;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.respuesta .pts{
+    width:82px;
+    min-width:82px;
+    padding:8px;
+    font-size:24px;
+}
+
+/* Marcadores laterales */
+.marcadorLateral{
+    width:185px;
+    min-width:185px;
+    min-height:165px;
+    padding:24px 14px;
+    border-radius:22px;
+}
+
+.equipoNombre{
+    font-size:21px;
+}
+
+.marcadorLateral h2{
+    margin-top:14px;
+    font-size:72px;
+}
+
+/* Evita que la regla de 1100px vuelva a encoger el tablero */
+@media (max-width:1200px) and (min-width:751px){
+    .tableroContenedor{
+        width:calc(100vw - 430px);
+        max-width:none;
+        flex:1 1 auto;
+    }
+
+    .marcadorLateral{
+        width:165px;
+        min-width:165px;
+    }
+
+    .marcadorLateral h2{
+        font-size:62px;
+    }
+}
+
+/* En pantallas pequeñas sí se apilan */
+@media (max-width:750px){
+    .zonaJuego{
+        flex-direction:column;
+    }
+
+    .tableroContenedor{
+        width:95%;
+        max-width:95%;
+        flex:0 0 auto;
+    }
+
+    .respuesta{
+        height:58px;
+        min-height:58px;
+        grid-template-columns:55px minmax(0,1fr) 70px;
+    }
+
+    .respuesta .numero{
+        width:44px;
+        height:44px;
+        font-size:21px;
+    }
+
+    .respuesta .texto{
+        font-size:17px;
+    }
+
+    .respuesta .pts{
+        width:62px;
+        min-width:62px;
+        font-size:19px;
+    }
+
+    .marcadorLateral{
+        width:80%;
+        min-width:0;
+    }
+}
+
+
+/* ==========================================
+   🔥 AJUSTE FINAL — TABLERO GRANDE Y ANCHO
+   ========================================== */
+
+.zonaJuego {
+    width: 100%;
+    gap: 55px;
+    margin-top: 30px;
+    align-items: center;
+}
+
+.tableroContenedor {
+    width: 1200px;
+    max-width: none;
+    flex-shrink: 0;
+}
+
+#tablero {
+    width: 100%;
+    padding: 16px;
+    gap: 14px;
+    box-sizing: border-box;
+}
+
+.respuesta {
+    width: 100%;
+    min-height: 82px;
+    height: 82px;
+    margin-bottom: 0;
+    padding: 10px 18px;
+    grid-template-columns: 90px 1fr 120px;
+    border-radius: 18px;
+}
+
+.respuesta .numero {
+    width: 68px;
+    height: 68px;
+    font-size: 32px;
+}
+
+.respuesta .texto {
+    font-size: 31px;
+    padding-left: 20px;
+}
+
+.respuesta .pts {
+    min-width: 105px;
+    width: 105px;
+    padding: 12px;
+    font-size: 30px;
+}
+
+.marcadorLateral {
+    width: 230px;
+    min-width: 230px;
+    min-height: 210px;
+    padding: 32px 20px;
+    border-radius: 26px;
+}
+
+.equipoNombre {
+    font-size: 27px;
+}
+
+.marcadorLateral h2 {
+    margin-top: 22px;
+    font-size: 100px;
+}
+
+.pregunta {
+    max-width: 1250px;
+    padding: 26px 40px;
+    font-size: 34px;
+}
+
+.panel {
+    width: 100%;
+    max-width: 1200px;
+    margin: 35px auto 0;
+}
+
+#botonMicrofono {
+    padding: 26px 90px;
+    font-size: 34px;
+    min-width: 330px;
+}
+
+#escuchando {
+    font-size: 24px;
+}
+
+#respuestaEscuchada {
+    font-size: 21px;
+}
+
+/* En pantallas medianas, conserva el tamaño mientras haya espacio */
+@media (max-width: 1450px) and (min-width: 1001px) {
+    .contenedor {
+        width: 98%;
+        padding: 28px 22px;
+    }
+
+    .zonaJuego {
+        gap: 25px;
+    }
+
+    .tableroContenedor {
+        width: min(1050px, calc(100vw - 430px));
+    }
+
+    .marcadorLateral {
+        width: 170px;
+        min-width: 170px;
+    }
+
+    .marcadorLateral h2 {
+        font-size: 75px;
+    }
+
+    .equipoNombre {
+        font-size: 20px;
+    }
+}
+
+/* En celular se apilan para que todo siga visible */
+@media (max-width: 1000px) {
+    .zonaJuego {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .tableroContenedor {
+        width: 96%;
+        max-width: 1200px;
+    }
+
+    .marcadorLateral {
+        width: 70%;
+        min-width: 0;
+    }
+
+    .respuesta {
+        min-height: 72px;
+        height: 72px;
+    }
+
+    .respuesta .texto {
+        font-size: 25px;
+    }
+}
+
+
+/* =========================================================
+   📺 MODO TV — TABLERO MÁS ANCHO Y MENOS ALTO
+   ========================================================= */
+
+/* Aprovechar prácticamente todo el ancho de la pantalla */
+.contenedor {
+    width: 98vw;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 18px 22px 28px;
+}
+
+/* Título un poco más compacto para ganar espacio vertical */
+.titulo {
+    margin-bottom: 10px;
+}
+
+.titulo h1 {
+    font-size: clamp(42px, 4vw, 68px);
+}
+
+/* Pregunta grande pero compacta */
+.pregunta {
+    max-width: 1500px;
+    margin-bottom: 16px;
+    padding: 14px 28px;
+    font-size: clamp(22px, 2vw, 32px);
+}
+
+/* Todo el conjunto ocupa el ancho disponible */
+.zonaJuego {
+    width: 100%;
+    gap: clamp(18px, 2.5vw, 45px);
+    align-items: center;
+}
+
+/* 🔥 MUCHO MÁS ANCHO, PERO NO MÁS ALTO */
+.tableroContenedor {
+    width: min(1250px, 72vw);
+    max-width: none;
+    flex-shrink: 1;
+}
+
+#tablero {
+    width: 100%;
+    padding: 10px 14px;
+    gap: 8px;
+}
+
+/* Filas más bajas y mucho más anchas */
+.respuesta {
+    width: 100%;
+    height: 58px;
+    min-height: 58px;
+    padding: 6px 14px;
+    margin: 0;
+    grid-template-columns: 70px minmax(0, 1fr) 95px;
+    border-radius: 12px;
+}
+
+/* Número */
+.respuesta .numero {
+    width: 50px;
+    height: 46px;
+    font-size: 25px;
+}
+
+/* Texto */
+.respuesta .texto {
+    font-size: clamp(21px, 1.65vw, 29px);
+    padding: 0 16px;
+    white-space: nowrap;
+}
+
+/* Puntos */
+.respuesta .pts {
+    width: 85px;
+    min-width: 85px;
+    font-size: 25px;
+    padding: 6px;
+}
+
+/* Marcadores laterales: grandes, pero compactos */
+.marcadorLateral {
+    width: clamp(145px, 12vw, 205px);
+    min-width: clamp(145px, 12vw, 205px);
+    min-height: 150px;
+    padding: 20px 12px;
+    border-radius: 20px;
+}
+
+.equipoNombre {
+    font-size: clamp(17px, 1.5vw, 24px);
+}
+
+.marcadorLateral h2 {
+    margin-top: 12px;
+    font-size: clamp(58px, 5vw, 88px);
+}
+
+/* Errores más compactos */
+.errores {
+    margin: 10px 0;
+    gap: 18px;
+    font-size: 30px;
+}
+
+/* Panel debajo, sin hacerlo enorme */
+.panel {
+    width: 100%;
+    max-width: 1100px;
+    margin: 14px auto 0;
+    gap: 10px;
+}
+
+#botonMicrofono {
+    min-width: 300px;
+    padding: 16px 55px;
+    font-size: 25px;
+}
+
+#escuchando {
+    min-height: 22px;
+    font-size: 18px;
+}
+
+#respuestaEscuchada {
+    min-height: 20px;
+    font-size: 16px;
+}
+
+/* Botones de selección más compactos */
+.botones-inicio {
+    gap: 14px;
+}
+
+.botones-inicio button {
+    min-width: 190px;
+    padding: 11px 20px;
+}
+
+/* Mensaje de inicio */
+#equipoIniciador {
+    min-height: 42px;
+    font-size: 25px;
+}
+
+
+/* =========================================================
+   🖥️ TV GRANDE — 1600px+
+   ========================================================= */
+
+@media (min-width: 1600px) {
+
+    .contenedor {
+        max-width: 1900px;
+        padding-top: 20px;
+    }
+
+    .tableroContenedor {
+        width: min(1350px, 74vw);
+    }
+
+    .respuesta {
+        height: 62px;
+        min-height: 62px;
+        grid-template-columns: 75px minmax(0, 1fr) 100px;
+    }
+
+    .respuesta .texto {
+        font-size: 30px;
+    }
+
+    .marcadorLateral {
+        width: 210px;
+        min-width: 210px;
+    }
+}
+
+
+/* =========================================================
+   📺 PANTALLAS MEDIANAS
+   ========================================================= */
+
+@media (max-width: 1250px) and (min-width: 901px) {
+
+    .contenedor {
+        width: 99vw;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .zonaJuego {
+        gap: 15px;
+    }
+
+    .tableroContenedor {
+        width: 70vw;
+    }
+
+    .marcadorLateral {
+        width: 130px;
+        min-width: 130px;
+        padding: 16px 8px;
+    }
+
+    .equipoNombre {
+        font-size: 15px;
+    }
+
+    .marcadorLateral h2 {
+        font-size: 58px;
+    }
+
+    .respuesta {
+        height: 54px;
+        min-height: 54px;
+        grid-template-columns: 58px minmax(0, 1fr) 75px;
+    }
+
+    .respuesta .numero {
+        width: 42px;
+        height: 42px;
+        font-size: 21px;
+    }
+
+    .respuesta .texto {
+        font-size: 20px;
+    }
+
+    .respuesta .pts {
+        width: 65px;
+        min-width: 65px;
+        font-size: 20px;
+    }
+}
+
+
+/* =========================================================
+   📱 CELULAR
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .contenedor {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .zonaJuego {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .tableroContenedor {
+        width: 100%;
+        max-width: 850px;
+    }
+
+    .marcadorLateral {
+        width: 220px;
+        min-width: 220px;
+        min-height: 120px;
+        padding: 14px;
+    }
+
+    .marcadorLateral h2 {
+        font-size: 55px;
+    }
+
+    .respuesta {
+        height: 58px;
+        min-height: 58px;
+    }
+
+    .respuesta .texto {
+        font-size: 18px;
+    }
+
+    .botones-inicio {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+    }
+
+    .botones-inicio button {
+        width: min(400px, 100%);
+    }
+
+    #botonMicrofono {
+        width: min(400px, 100%);
+        min-width: 0;
+    }
+}
+
+
+/* =========================================================
+   📺 AJUSTE TV 16:9 — TODO DEBE CABER EN PANTALLA
+   ========================================================= */
+
+@media (min-width: 1400px) and (max-height: 1000px) {
+
+    .contenedor {
+        padding-top: 8px;
+        padding-bottom: 10px;
+    }
+
+    .titulo {
+        margin-bottom: 5px;
+    }
+
+    .titulo h1 {
+        font-size: 48px;
+        line-height: 1;
+    }
+
+    .pregunta {
+        margin-bottom: 8px;
+        padding: 9px 22px;
+        font-size: 23px;
+        line-height: 1.15;
+    }
+
+    .zonaJuego {
+        margin-top: 8px;
+        gap: 28px;
+    }
+
+    .tableroContenedor {
+        width: min(1250px, 72vw);
+    }
+
+    #tablero {
+        padding: 7px 10px;
+        gap: 5px;
+    }
+
+    .respuesta {
+        height: 51px;
+        min-height: 51px;
+        padding: 4px 10px;
+        border-radius: 10px;
+    }
+
+    .respuesta .numero {
+        width: 44px;
+        height: 40px;
+        font-size: 23px;
+    }
+
+    .respuesta .texto {
+        font-size: 25px;
+    }
+
+    .respuesta .pts {
+        width: 75px;
+        min-width: 75px;
+        font-size: 23px;
+    }
+
+    .marcadorLateral {
+        min-height: 125px;
+        padding: 15px 10px;
+    }
+
+    .equipoNombre {
+        font-size: 18px;
+    }
+
+    .marcadorLateral h2 {
+        margin-top: 7px;
+        font-size: 65px;
+    }
+
+    .errores {
+        margin: 6px 0;
+        gap: 15px;
+        font-size: 28px;
+    }
+
+    .panel {
+        margin-top: 8px;
+        gap: 6px;
+    }
+
+    .botones-inicio {
+        gap: 10px;
+    }
+
+    .botones-inicio button {
+        min-width: 180px;
+        padding: 8px 18px;
+        font-size: 15px;
+    }
+
+    #equipoIniciador {
+        min-height: 32px;
+        font-size: 21px;
+    }
+
+    #botonMicrofono {
+        min-width: 250px;
+        padding: 11px 45px;
+        font-size: 22px;
+    }
+
+    #escuchando {
+        min-height: 18px;
+        font-size: 15px;
+    }
+
+    #respuestaEscuchada {
+        min-height: 16px;
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================================
+   📺 TV 1920x1080 — COMPENSAR BARRA DEL NAVEGADOR
+   ========================================================= */
+
+@media (min-width: 1700px) and (min-height: 900px) and (max-height: 1150px) {
+
+    .contenedor {
+        padding-top: 6px;
+        padding-bottom: 8px;
+    }
+
+    .titulo h1 {
+        font-size: 50px;
+    }
+
+    .pregunta {
+        padding: 8px 20px;
+        margin-bottom: 7px;
+        font-size: 24px;
+    }
+
+    .zonaJuego {
+        margin-top: 6px;
+    }
+
+    .respuesta {
+        height: 53px;
+        min-height: 53px;
+    }
+
+    .panel {
+        margin-top: 6px;
+    }
+
+}
+/* ==========================================
+   🏆 PANTALLA GANADOR DE PARTIDA
+   ========================================== */
+
+#pantallaGanador {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100vw;
+
+    height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        rgba(0, 0, 0, 0.94);
+
+    z-index: 99999;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: scale(1.08);
+
+    transition:
+        opacity .5s ease,
+        transform .5s ease,
+        visibility .5s ease;
+
+}
+
+
+#pantallaGanador.mostrarGanador {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: scale(1);
+
+}
+
+
+.ganadorCaja {
+
+    width: 90%;
+
+    max-width: 1500px;
+
+    text-align: center;
+
+}
+
+
+.ganadorPartida {
+
+    font-size:
+        clamp(35px, 5vw, 80px);
+
+    font-weight: 900;
+
+    color: white;
+
+    margin-bottom: 35px;
+
+}
+
+
+.ganadorGrande {
+
+    font-size:
+        clamp(55px, 9vw, 150px);
+
+    font-weight: 1000;
+
+    line-height: 1.05;
+
+    text-transform: uppercase;
+
+    animation:
+        ganadorEntrada .8s ease;
+
+}
+
+
+.ganador-azul {
+
+    color: #168cff;
+
+    text-shadow:
+        0 0 30px rgba(22,140,255,.8),
+        0 0 70px rgba(22,140,255,.5);
+
+}
+
+
+.ganador-rojo {
+
+    color: #ff304f;
+
+    text-shadow:
+        0 0 30px rgba(255,48,79,.8),
+        0 0 70px rgba(255,48,79,.5);
+
+}
+
+
+.ganador-empate {
+
+    color: white;
+
+    text-shadow:
+        0 0 30px rgba(255,255,255,.7);
+
+}
+
+
+.marcadorGanador {
+
+    margin-top: 55px;
+
+    font-size:
+        clamp(25px, 4vw, 60px);
+
+    color: white;
+
+    font-weight: 700;
+
+}
+
+
+@keyframes ganadorEntrada {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            scale(.5);
+
+    }
+
+    70% {
+
+        transform:
+            scale(1.08);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+
+    }
+
+}
+/* ==========================================
+   🔄 PANTALLA CAMBIO DE EQUIPO
+   ========================================== */
+
+#pantallaCambioEquipo {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 999999;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4b096b,
+            #7a0fa3,
+            #3d0757
+        );
+
+    animation:
+        aparecerCambio
+        0.5s ease;
+
+}
+
+
+.contenidoCambio {
+
+    width: 90%;
+
+}
+
+
+.iconoCambio {
+
+    font-size: 100px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.tituloCambio {
+
+    font-size: 80px;
+
+    font-weight: 1000;
+
+    color: white;
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 10px white,
+        0 0 25px #ff00cc,
+        0 0 50px #ff00cc;
+
+}
+
+
+.subtituloCambio {
+
+    margin-top: 25px;
+
+    font-size: 30px;
+
+    font-weight: 900;
+
+    color: #ffd900;
+
+}
+
+
+.textoCambio {
+
+    margin-top: 20px;
+
+    font-size: 32px;
+
+    font-weight: 900;
+
+    color: white;
+
+}
+
+
+.cambioSalir {
+
+    animation:
+        desaparecerCambio
+        0.5s ease
+        forwards;
+
+}
+
+
+@keyframes aparecerCambio {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(0.8);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes desaparecerCambio {
+
+    from {
+
+        opacity: 1;
+
+    }
+
+    to {
+
+        opacity: 0;
+
+    }
+
+}

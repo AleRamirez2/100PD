@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>100 Prometidas Dijeron</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="luces"></div>
+
+<div class="contenedor">
+
+<div class="titulo">
+
+💍
+
+<h1>
+
+100 CASADAS DIJERON
+
+</h1>
+
+</div>
+
+<div class="pregunta" id="pregunta">
+
+Cargando...
+
+</div>
+
+<div id="tablero">
+    
+
+<div class="respuesta" id="r0">
+
+<div class="numero">
+
+1
+
+</div>
+
+<div class="texto">
+
+????????
+
+</div>
+
+<div class="pts">
+
+0
+
+</div>
+
+</div>
+
+<div class="respuesta" id="r1">
+
+<div class="numero">
+
+2
+
+</div>
+
+<div class="texto">
+
+????????
+
+</div>
+
+<div class="pts">
+
+0
+
+</div>
+
+</div>
+
+<div class="respuesta" id="r2">
+
+<div class="numero">
+
+3
+
+</div>
+
+<div class="texto">
+
+????????
+
+</div>
+
+<div class="pts">
+
+0
+
+</div>
+
+</div>
+
+<div class="respuesta" id="r3">
+
+<div class="numero">
+
+4
+
+</div>
+
+<div class="texto">
+
+????????
+
+</div>
+
+<div class="pts">
+
+0
+
+</div>
+
+</div>
+
+<div class="respuesta" id="r4">
+
+<div class="numero">
+
+5
+
+</div>
+
+<div class="texto">
+
+????????
+
+</div>
+
+<div class="pts">
+
+0
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="errores">
+
+<span id="x1">⭕</span>
+
+<span id="x2">⭕</span>
+
+<span id="x3">⭕</span>
+
+</div>
+
+<div class="panel">
+    <div class="botones-inicio">
+
+    <button
+        id="botonAzul"
+        onclick="seleccionarEquipo('azul')">
+
+        🔵 EQUIPO AZUL
+
+    </button>
+
+
+    <button
+        id="botonRojo"
+        onclick="seleccionarEquipo('rojo')">
+
+        🔴 EQUIPO ROJO
+
+    </button>
+
+</div>
+
+<div id="equipoIniciador">
+    ELIGE QUIÉN COMIENZA
+</div>
+
+    <button
+        id="botonMicrofono"
+        onclick="escucharRespuesta()">
+
+        🎤 HABLAR
+
+    </button>
+
+    <div id="escuchando">
+        Presiona el botón y di tu respuesta
+    </div>
+
+    <div id="respuestaEscuchada">
+    </div>
+
+</div>
+
+</div>
+
+<div class="marcadores">
+
+<div class="equipo azul">
+
+Equipo Azul
+
+<h2 id="azul">
+
+0
+
+</h2>
+
+</div>
+
+<div class="equipo rojo">
+
+Equipo Rojo
+
+<h2 id="rojo">
+
+0
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
